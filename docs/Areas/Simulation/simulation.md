@@ -5,7 +5,7 @@ title: "Simulation"
 # frida_gz_sim
 
 !!! info "Synced from home2"
-    Generated from [`home2/simulation/frida_gz_sim/README.md`](https://github.com/RoBorregos/home2/blob/3ecf21d1fa1b4f4ae5aed9ae29b592386a91cb00/simulation/frida_gz_sim/README.md) @ `3ecf21d` by `scripts/sync_home2_readmes.py`. Edit the README in home2 instead of this page.
+    Generated from [`home2/simulation/frida_gz_sim/README.md`](https://github.com/RoBorregos/home2/blob/40e5eabe7ab9c7711ea6581747b7b5723821da39/simulation/frida_gz_sim/README.md) @ `40e5eab` by `scripts/sync_home2_readmes.py`. Edit the README in home2 instead of this page.
 
 Gazebo Harmonic (ROS 2 Jazzy) simulation of FRIDA. The real vision, manipulation
 and navigation stacks run unchanged against a simulated xArm6, custom gripper,
@@ -159,6 +159,13 @@ Sim-only pieces:
   applies the few URDF patches Gazebo needs.
 - `xarm_sim_bridge.py` serves `/xarm/set_tgpio_digital` (the real gripper IO
   service) and publishes `/gripper/grasp_state`.
+- `xarm_velocity_sim.py` serves the xArm driver API the pick pipeline calls directly
+  for its final approach (`/xarm/set_mode`, `/xarm/set_state`,
+  `/xarm/vc_set_cartesian_velocity`) and publishes `/xarm/robot_states`. A cartesian
+  velocity becomes a straight MoveIt path timed at the commanded speed, scaled by the
+  real-time factor because the pipeline times its moves on the wall clock.
+- The sim arm exposes joint effort, which the force-guarded descent of flat objects
+  uses to detect contact with the table.
 - `cloud_frame_fix.py` republishes the Gazebo cloud on the ZED topic in the
   frame its points use, throttled so large clouds do not starve DDS.
 - `grasp_attach.py` welds the object between the fingers to the gripper when it
