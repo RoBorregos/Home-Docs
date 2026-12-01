@@ -22,10 +22,11 @@ Our research focuses on several key areas in service robotics:
 
 ## @Home Papers
 
-Adán Flores-Ramírez et al. Taming the llm: Reliable task planning for robotics
-using parsing and grounding. In Lourdes Martínez-Villaseñor, Roberto A. Vázquez,
-and Gilberto Ochoa-Ruiz, editors, Advances in Soft Computing, pages 296–312,
-Cham, 2026. Springer Nature Switzerland. **2nd Best Student Paper** at the 24th Mexican International Conference on Artificial Intelligence (MICAI 2025).
+A. Flores-Ramírez, D. Vázquez, G. Fregoso, A. Coeto, O. Arreola-Alvarado, C. Vázquez-Hurtado, L. A. Muñoz Ubando and E. Ramírez-Cedillo, "Software Toolkit for RoboCup@Home: A Modular and Hierarchical Architecture for Service Robots," 2026 10th International Conference on Robotics, Control and Automation (ICRCA), IEEE, 2026. [doi:10.1109/ICRCA69813.2026.11749965](https://doi.org/10.1109/ICRCA69813.2026.11749965)
+
+Adán Flores-Ramírez et al. "Taming the LLM: Reliable Task Planning for Robotics Using Parsing and Grounding." In L. Martínez-Villaseñor, R. A. Vázquez and G. Ochoa-Ruiz (eds.), Advances in Soft Computing (MICAI 2025), Lecture Notes in Computer Science, vol. 16221, pp. 296–312. Springer, Cham, 2026. [doi:10.1007/978-3-032-09037-9_24](https://doi.org/10.1007/978-3-032-09037-9_24). Code and datasets: [RoBorregos/frida-cortex](https://github.com/RoBorregos/frida-cortex). **2nd Best Student Paper** at the 24th Mexican International Conference on Artificial Intelligence (MICAI 2025).
+
+G. Malagamba and O. Arreola. "Designing Perceived Value: HRI Principles for Domestic Service Robot Acceptance." Unpublished manuscript, 2026. [PDF](assets/publications/Designing_Perceived_Value_HRI_2026.pdf)
 
 ## Other Team Papers
 
