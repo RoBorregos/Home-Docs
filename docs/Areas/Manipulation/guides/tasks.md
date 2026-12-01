@@ -395,4 +395,4 @@ When something goes wrong, walk through this checklist before diving into logs:
 ??? question "Place places nowhere or always at the same point?"
     The heatmap input cloud is probably not in `base_link`. Check the frame_id on the cloud topic.
 
-For the canonical list of issues over the past months, browse [Spotlights](spotlights.md).
+For the canonical list of issues over the past months, browse [Spotlights](../../../development/manipulation/spotlights.md).

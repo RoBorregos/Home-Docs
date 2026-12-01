@@ -119,10 +119,11 @@ def nav_file(folder, pages):
     # so the nav doesn't repeat the folder name (HRI > HRI).
     overview = {target for src, (target, _) in READMES.items() if src.count("/") == 1}
     main = [p for p in pages if (folder / p).relative_to(AREAS).as_posix() in overview]
+    # Trailing "..." keeps hand-written subfolders (e.g. guides/) in the nav
     if len(pages) < 2 or not main:
-        return "nav:\n" + "".join(f"    - {p}\n" for p in pages)
+        return "nav:\n" + "".join(f"    - {p}\n" for p in pages) + "    - ...\n"
     rest = [p for p in pages if p != main[0]]
-    return f"nav:\n    - Overview: {main[0]}\n" + "".join(f"    - {p}\n" for p in rest)
+    return f"nav:\n    - Overview: {main[0]}\n" + "".join(f"    - {p}\n" for p in rest) + "    - ...\n"
 
 
 def managed_dirs():

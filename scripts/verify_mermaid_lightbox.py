@@ -32,7 +32,7 @@ import sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
-URL = "http://127.0.0.1:8765/development/manipulation/architecture/"
+URL = "http://127.0.0.1:8765/Areas/Manipulation/guides/architecture/"
 SHOTS = Path("/tmp/rb-mermaid-screens")
 SHOTS.mkdir(exist_ok=True)
 

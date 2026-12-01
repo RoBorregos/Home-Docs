@@ -1,0 +1,6 @@
+title: Guides
+nav:
+    - setup.md
+    - architecture.md
+    - tasks.md
+    - interfaces.md
