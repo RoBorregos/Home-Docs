@@ -5,7 +5,7 @@ title: "HRI"
 # Human Robot Interaction (HRI)
 
 !!! info "Synced from home2"
-    Generated from [`home2/hri/README.md`](https://github.com/RoBorregos/home2/blob/9381ec6769bd4ba17642159817894cc7bf8f2eab/hri/README.md) @ `9381ec6` by `scripts/sync_home2_readmes.py`. Edit the README in home2 instead of this page.
+    Generated from [`home2/hri/README.md`](https://github.com/RoBorregos/home2/blob/79c76964ddb403ba7b05040fb748a7275878f4d2/hri/README.md) @ `79c7696` by `scripts/sync_home2_readmes.py`. Edit the README in home2 instead of this page.
 
 ## Tree structure
 
@@ -291,7 +291,9 @@ amixer -D pulse sset Master 100%
 
 ### Database
 
-Truncate each table that has a corresponding JSON file (where the filename matches the table name) in /workspace/src/hri/packages/embeddings/embeddings/dataframes/ and frida_constants/data/. Then, generate new embeddings/SQL dumps and insert them to restore or upgrade the DB.
+Truncate each table that has a corresponding JSON file (where the filename matches the table name) in /workspace/src/hri/packages/embeddings/embeddings/dataframes/. Then, generate new embeddings/SQL dumps and insert them to restore or upgrade the DB.
+
+The locations table is populated via `AREAS_SERVICE`, falling back to `navigation/packages/map_context/maps/areas/areas_<MAP_NAME>.json` if offline, or left unchanged if neither is available.
 
 ```bash
 ./run.sh hri --regenerate-db

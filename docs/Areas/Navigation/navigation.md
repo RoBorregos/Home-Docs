@@ -5,7 +5,7 @@ title: "Navigation"
 # Navigation
 
 !!! info "Synced from home2"
-    Generated from [`home2/navigation/README.md`](https://github.com/RoBorregos/home2/blob/fb7ee04f6d0645d47dc5e120c094782e03371387/navigation/README.md) @ `fb7ee04` by `scripts/sync_home2_readmes.py`. Edit the README in home2 instead of this page.
+    Generated from [`home2/navigation/README.md`](https://github.com/RoBorregos/home2/blob/6867050020183036bb8f70ff40893e928dc0f0e0/navigation/README.md) @ `6867050` by `scripts/sync_home2_readmes.py`. Edit the README in home2 instead of this page.
 
 Navigation handles mapping (SLAM), localization, path planning and following,
 semantic areas, table docking and person following for FRIDA. It runs on `ROS 2`
@@ -242,7 +242,7 @@ ros2 service call /navigation/undock_from_surface std_srvs/srv/Trigger {}
 ## Navigation services
 
 `nav_central` exposes the interface the rest of FRIDA uses. Names come from
-[`frida_constants/navigation_constants.py`](https://github.com/RoBorregos/home2/blob/fb7ee04f6d0645d47dc5e120c094782e03371387/frida_constants/frida_constants/navigation_constants.py).
+[`frida_constants/navigation_constants.py`](https://github.com/RoBorregos/home2/blob/6867050020183036bb8f70ff40893e928dc0f0e0/frida_constants/frida_constants/navigation_constants.py).
 
 | Service | Type | Purpose |
 | --- | --- | --- |
@@ -308,6 +308,10 @@ there. The node has no `cmd_vel` publisher and no action client — it cannot mo
 Modes: `full` (every surface), `quick` (one per room), `revisit` (stalest first — what the robot has
 not looked at in a while, for Finals).
 
+A surface counts as scanned only when the robot **stops** at it: within `scan_radius` of the pose,
+facing it, without leaving a `scan_still_radius` circle for `scan_dwell_fraction` of its dwell. Driving
+past does not count, so `revisit` never skips a surface vision did not get to look at.
+
 Surface type, arm pose and dwell are inferred from the sublocation name (`table` → surface,
 `shelf`/`cabinet` → shelf, `refrigerator`/`sink` → appliance, `trash`/`basket` → floor,
 `bed`/`sofa` → low surface), and the sublocation pose is used as the viewpoint.
@@ -319,9 +323,13 @@ Surface type, arm pose and dwell are inferred from the sublocation name (`table`
 | `/navigation/patrol/markers` | `MarkerArray` | Viewpoints in RViz, coloured by how recently each was scanned |
 | `/navigation/patrol/staleness` | `String` (JSON) | Age of the last scan per surface |
 
+### Unit tests
+
+Pure Python, no ROS: `python3 -m pytest navigation/packages/nav_main/test/test_semantic_nav.py`
+
 ## Testing
 
-[`task_manager/scripts/test/test_navigation_manager.py`](https://github.com/RoBorregos/home2/blob/fb7ee04f6d0645d47dc5e120c094782e03371387/task_manager/scripts/test/test_navigation_manager.py)
+[`task_manager/scripts/test/test_navigation_manager.py`](https://github.com/RoBorregos/home2/blob/6867050020183036bb8f70ff40893e928dc0f0e0/task_manager/scripts/test/test_navigation_manager.py)
 first checks the basics — ODrive axis errors and states, bus voltage, the merged
 `/scan`, the `map -> base_link` TF and the `nav_central` services — and then runs
 the `NavigationTasks` functions, which do move the robot.
@@ -344,7 +352,7 @@ ros2 run task_manager test_navigation_manager.py --ros-args -p wheels:=true
 ```
 
 In the Gazebo sim (`./run.sh simulation --nav`, see
-[`simulation/frida_gz_sim`](https://github.com/RoBorregos/home2/blob/fb7ee04f6d0645d47dc5e120c094782e03371387/simulation/frida_gz_sim/README.md)) there is no
+[`simulation/frida_gz_sim`](https://github.com/RoBorregos/home2/blob/6867050020183036bb8f70ff40893e928dc0f0e0/simulation/frida_gz_sim/README.md)) there is no
 ODrive, so `sim:=true` skips the motor, voltage and wheel checks:
 
 ```bash
